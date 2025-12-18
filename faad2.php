@@ -25,9 +25,6 @@ $row = $res->fetch_assoc();
 $tok2 = $row['total'] ?? 0;
 
 
-$res = $con->query("SELECT SUM(pack) AS total FROM enter WHERE code = '$code'  ");
-$row = $res->fetch_assoc();
-$tok3 = $row['total'] ?? 0;
 
 
 
@@ -53,22 +50,43 @@ $cad=$tok2+$tod2+$tod3+$tod4+$tod5;
 
 
 
-$res = $con->query("SELECT SUM(pack) AS total FROM pak WHERE cod = '$code'AND num='$p1'    ");
-$row = $res->fetch_assoc();
-$tob2 = $row['total'] ?? 0;
-
-$res = $con->query("SELECT SUM(pack) AS total FROM pak WHERE cod = '$code'AND num='$p2'    ");
-$row = $res->fetch_assoc();
-$tob3 = $row['total'] ?? 0;
+ $sqli = "SELECT * FROM enter WHERE quan2='active' AND code='$code'";
+            $sqli2 = mysqli_query($con,  $sqli);
+            while ($row = mysqli_fetch_array( $sqli2 )) {
+              $tok3= $row['pack'];
+            }
 
 
-$res = $con->query("SELECT SUM(pack) AS total FROM pak WHERE cod = '$code'AND num='$p3'    ");
-$row = $res->fetch_assoc();
-$tob4 = $row['total'] ?? 0;
+            
+ $sqli = "SELECT * FROM pak WHERE pod='pack' AND cod='$code' AND num='$p1'  ";
+            $sqli2 = mysqli_query($con,  $sqli);
+            while ($row = mysqli_fetch_array( $sqli2 )) {
+              $tob2= $row['pack'];
+            }
 
-$res = $con->query("SELECT SUM(pack) AS total FROM pak WHERE cod = '$code'AND num='$p4'    ");
-$row = $res->fetch_assoc();
-$tob5 = $row['total'] ?? 0;
+
+
+                        
+ $sqli = "SELECT * FROM pak WHERE pod='pack' AND cod='$code' AND num='$p2'  ";
+            $sqli2 = mysqli_query($con,  $sqli);
+            while ($row = mysqli_fetch_array( $sqli2 )) {
+              $tob3= $row['pack'];
+            }
+            
+ $sqli = "SELECT * FROM pak WHERE pod='pack' AND cod='$code' AND num='$p3'  ";
+            $sqli2 = mysqli_query($con,  $sqli);
+            while ($row = mysqli_fetch_array( $sqli2 )) {
+              $tob4= $row['pack'];
+            }
+
+
+
+            
+ $sqli = "SELECT * FROM pak WHERE pod='pack' AND cod='$code' AND num='$p4'  ";
+            $sqli2 = mysqli_query($con,  $sqli);
+            while ($row = mysqli_fetch_array( $sqli2 )) {
+              $tob5= $row['pack'];
+            }
 
 $cab=$tok3+$tob2+$tob3+$tob4+$tob5;
 

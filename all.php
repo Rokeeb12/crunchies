@@ -3,6 +3,14 @@ session_start();
 
 
 ?>
+
+<?php
+include "connect_to_mysqli.php"; 
+
+
+$delete_query = "DELETE FROM ord WHERE payment_status='Pending' AND DATE(Date) < NOW() - INTERVAL 2 DAY";
+mysqli_query($con, $delete_query);
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -206,7 +214,7 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
     <div class="brand"><i class="bi bi-shop me-1"></i>Crunchies</div>
     <nav class="nav flex-column px-2" id="sidebarNav">
           <a href="admin.php" class="nav-link active"><i class="bi bi-speedometer2"></i><span class="label">Dashboard</span></a>
-      <a href="#" class="nav-link"><i class="bi bi-person-circle"></i><span class="label">Profile</span></a>
+      <a href="profile.php" class="nav-link"><i class="bi bi-person-circle"></i><span class="label">Profile</span></a>
       <a href="category.php" class="nav-link"><i class="bi bi-card-list"></i><span class="label">Food Categories</span></a>
       <a href="menu.php" class="nav-link"><i class="bi bi-list-ul"></i><span class="label">Menu List</span></a>
       
@@ -217,13 +225,26 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
       <ul class="dropdown-menu bg-white border-0" aria-labelledby="ordersDropdown">
         <li><a class="dropdown-item white" href="today.php">Today Orders</a></li>
         <li><a class="dropdown-item white" href="all.php">All Orders</a></li>
+        <li><a class="dropdown-item" href="all2.php">Completed Orders</a></li>
      </ul>
     </li>
-      <a href="#" class="nav-link"><i class="bi bi-graph-up"></i><span class="label">Analysis</span></a>
-      <a href="#" class="nav-link"><i class="bi bi-clock-history"></i><span class="label">Working Hours</span></a>
+
+       <li class="nav-item dropdown mb-2">
+      <a class="nav-link dropdown-toggle text-white" href="#" id="ordersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+   📊 Items Analysis
+      </a>
+      <ul class="dropdown-menu bg-white border-0" aria-labelledby="ordersDropdown">
+        <li><a class="dropdown-item white" href="analysis.php">Total items Sold Today</a></li>
+        <li><a class="dropdown-item white" href="analysis2.php">Total items Sold For the week</a></li>
+        <li><a class="dropdown-item" href="analysis3.php">Total items Sold For the Month</a></li>
+         <li><a class="dropdown-item" href="analysis4.php">Total items Sold For the Year</a></li>
+     </ul>
+    </li>
+     
+      <a href="working.php" class="nav-link"><i class="bi bi-clock-history"></i><span class="label">Working Hours</span></a>
       
       <a href="#" class="nav-link"><i class="bi bi-credit-card"></i><span class="label">Transactions</span></a>
-      <a href="#" class="nav-link"><i class="bi bi-chat-dots"></i><span class="label">Reviews</span></a>
+      <a href="review.php" class="nav-link"><i class="bi bi-chat-dots"></i><span class="label">Reviews</span></a>
       <a href="logout.php" class="nav-link"><i class="bi bi-box-arrow-right"></i><span class="label">Logout</span></a>
     </nav>
   </aside>
@@ -236,7 +257,7 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
 
     <div class="search-box">
         <i class="bi bi-search"></i>
-        <input type="text" class="form-control" placeholder="Search orders...">
+        <input type="text" id='customSearch' class="form-control" placeholder="Search orders...">
       </div>
 
       <button class="btn btn-sm btn-outline-secondary" id="themeToggle"><i class="bi bi-moon-stars"></i></button>
@@ -256,7 +277,44 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
 					
 					} 
 
-?> Today's Orders (<?php echo $tot; ?>)</h5>
+?> All's Orders (<?php echo $tot; ?>)</h5>
+
+
+
+
+
+<form method="POST" class="row g-3 mb-3 align-items-end">
+  <div class="col-md-3">
+    <label class="form-label fw-semibold">From:</label>
+    <input type="date" name="from_date" class="form-control">
+  </div>
+
+  <div class="col-md-3">
+    <label class="form-label fw-semibold">To:</label>
+    <input type="date" name="to_date" class="form-control">
+  </div>
+   
+
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-dark w-100">
+      Filter
+    </button>
+</div>
+</form>
+
+
+
+
+<form action="transact.php" method="post" target="_blank">
+  <input type="date" name="from_date" value="<?php echo isset($from_date) ? $from_date : ''; ?>">
+  <input type="date" name="to_date" value="<?php echo isset($to_date) ? $to_date : ''; ?>">
+  <button type="submit" class="btn btn-danger mb-3">Download as PDF</button>
+</form>
+
+
+
+ 
+</form>
       <div class="table-responsive">
         <table id="orderTable" class="table table-striped align-middle">
           <thead>
@@ -284,23 +342,25 @@ include "connect_to_mysqli.php";
 
 
 
- 
+ if (isset($_POST['from_date'])) {
+   $from_date  = $_POST['from_date'];
+    $to_date =$_POST['to_date'];
 
 					
-					  
-					  
-				
- 
-
-
-
- date_default_timezone_set("Africa/Lagos");
+					  date_default_timezone_set("Africa/Lagos");
 $dear= date("Y-m-d");
 
 
 
 
-     $sqli = "SELECT * from ord    ";
+  
+$sqli = "SELECT * FROM ord 
+            WHERE DATE(Date) >= '$from_date' 
+              AND DATE(Date) <= '$to_date' 
+            ORDER BY Date ASC";
+ }else {
+  $sqli = "SELECT * FROM ord ORDER BY id DESC";
+}
 			
 		   $sqli2 = mysqli_query($con,$sqli);
 			  
@@ -333,6 +393,7 @@ $dear= date("Y-m-d");
             </tr>
           ";
           }
+        
           ?>
           </tbody>
         </table>
@@ -340,7 +401,7 @@ $dear= date("Y-m-d");
     </div>
 
     <footer class="site-footer">
-      2025 © CTTaste. A product of <a href="#" class="text-success text-decoration-none">CTHostel</a>
+      2025 © Cruchies. A product of <a href="#" class="text-success text-decoration-none">Crunchies</a>
     </footer>
   </main>
 
@@ -395,6 +456,25 @@ $dear= date("Y-m-d");
       }
     }
   });
+
+
+
+
   </script>
+
+
+
+
+
+
+<script>
+var table = $('#orderTable').DataTable();
+
+$('#customSearch').on('keyup', function () {
+  table.search(this.value).draw();
+});
+
+</script>
+
 </body>
 </html>

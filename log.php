@@ -11,7 +11,7 @@ if (isset($_POST['mail'])) {
         exit;
     }
 
-    $stmt = $con->prepare("SELECT * FROM regg WHERE name = ?");
+    $stmt = $con->prepare("SELECT * FROM regg WHERE name = ? ");
     $stmt->bind_param("s", $mail);
     $stmt->execute();
     $result = $stmt->get_result();

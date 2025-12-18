@@ -235,7 +235,7 @@ $sqli = "SELECT * from total where code ='$dur'
 					{
 					
 					  
-					 
+					  
              $p5 = $row["grand"];
           }
 
@@ -249,6 +249,7 @@ $sqli = "SELECT * from total where code ='$dur'
           $pap=1;
 $k1='Pending';
 $k2='Not Delivered';
+
 
 
 $stmt = $con->prepare("INSERT INTO ord (code,customer,total,Date,location,num,payment_status,order_status) VALUES (?, ?, ?, ?, ?,?,?,?)");
@@ -275,10 +276,12 @@ $stmt->close();
     
 
  $message = "Hello, here are my orders:\n";
-
+$message = "🧾 ORDER FROM Crunchies\n";
+$message .= "------------------------------------\n";
+$message .= "👤 Customer Details\n";
 $message .= "Name: $d1\n";
-$message .= "Number: $d2\n";
-$message .= "Address: $d3\n\n";
+$message .= "Phone: $d2\n";
+$message .= "Address:$d3\n\n";
 
 $sqli = "SELECT item, SUM(quantity) AS total_qty, price 
          FROM enter 
@@ -411,17 +414,30 @@ $sqli = "SELECT * from total where code ='$dur'
 					  
 					 
              $p5 = $row["grand"];
+                 $p4 = $row["tot"];
+                  $p3 = $row["fee"];
+                   $p6 = $row["charges"];
+                    $p7 = $row["pack"];
           }
+          
 
 
 
 
 
+$p8=$p4+$p6+$p7;
 
 $total = $p5;
 
-    $message .= "\n💰 Grand Total: ₦{$total}\n";
-    $message .= "Thank you! 🙏";
+$message .= "\n💵 PRICE DETAILS\n";
+$message .= "SUB TOTAL : ₦{$p8}\n";
+$message .= "DELIVERY : ₦{$p3}\n";  // optional if you have delivery field
+$message .= "TOTAL PRICE : ₦{$p5}\n\n";
+
+$message .= "------ PRICE CONFIRMATION ------\n";
+$message .= "https://crunchies.free.nf/crunch2/checkout.php{$dur}\n\n";
+$message .= "Thank you for your order! 🙏";
+
 
     $encodedMessage = urlencode($message);
 
@@ -434,8 +450,8 @@ $link = "https://api.whatsapp.com/send?phone=$phone&text=$encodedMessage";
    header("Location: $link");
 exit;
   
+        }
 
-}
 
 
 $con->close();

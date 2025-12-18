@@ -7,7 +7,7 @@ if(isset($_POST['name'])){
 $first=$_POST['name'];
 $user=$_POST['quan'];
 $gog=$_POST['amount'];
-$dog=$_POST['amon'];
+
 $doz=$_POST['cat'];
 $dop=$_POST['cod'];
 $file1Name= basename($_FILES["file1"]["name"]);  
@@ -44,7 +44,7 @@ $code = "DC".$randomString = substr(md5(microtime()), 0, 7);
 $cab=1;
 $dear=date("Y-m-d"); 
 $status='admin';
-
+$kad='Available';
 
 
 
@@ -54,8 +54,8 @@ $status='admin';
 	if($dop!=""){		
 
 
-$stmt = $con->prepare("INSERT INTO kod (name,age,code,status,filename,price,date,pack,cat,cod,num) VALUES (?, ?, ?, ?, ?,?,?,?,?,?,?)");
-$stmt->bind_param("ssssssssssi",  $first,$user,$code, $status, $file1Name,$gog, $dear,$dog,$doz,$dop,$cab);
+$stmt = $con->prepare("INSERT INTO kod (name,age,code,status,filename,price,date,cat,cod,num,stat) VALUES (?, ?, ?, ?, ?,?,?,?,?,?,?)");
+$stmt->bind_param("sssssssssis",  $first,$user,$code, $status, $file1Name,$gog,$dear,$doz,$dop,$cab,$kad);
 $stmt->execute();		
 $stmt->close();
 

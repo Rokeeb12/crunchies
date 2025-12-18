@@ -17,14 +17,13 @@ $status="custotmer";
 
 
 
-//$u_agree=$_POST['u_agree'];
+
 
 
 include "connect_to_mysqli.php";
 
 
 
-//$dateline=time();
 		
 $mail_exp = '/^[A-Za-z0-9._%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$/';
    $email_exp = '/^[A-Za-z0-9._%-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$/';

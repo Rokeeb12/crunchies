@@ -231,6 +231,7 @@
             <i class="bi bi-box-arrow-in-right me-2"></i> Login
           </button>
           <p class="text-center">Don't have an account? <a href="register.php" class="text-decoration-none">Create one</a></p>
+          <p class="text-center">Forget your password? <a href="change.php" class="text-decoration-none">Change</a></p>
         </form>
       </div>
     </div>

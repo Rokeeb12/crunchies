@@ -13,6 +13,7 @@ session_start();
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
 
   <style>
     :root {
@@ -293,6 +294,166 @@ session_start();
       margin-top: 2rem;
       color: var(--muted);
     }
+
+
+
+    [data-theme="dark"] .dataTables_wrapper .dataTables_length select,
+[data-theme="dark"] .dataTables_wrapper .dataTables_filter input {
+  background-color: #1a1d20;
+  border: 1px solid #444;
+  color: #fff;
+}
+[data-theme="dark"] .dataTables_wrapper .dataTables_length label,
+[data-theme="dark"] .dataTables_wrapper .dataTables_filter label {
+color:#ccc;
+}
+
+/* --- Wrapper alignment --- */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+/* --- Label text --- */
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label {
+  font-weight: 500;
+  color: #444;
+  font-size: 14px;
+}
+
+/* --- Dropdown (Show entries) --- */
+.dataTables_wrapper .dataTables_length select {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background-color: #f8f9fa;
+  color: #333;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 3px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+/* --- Search input --- */
+.dataTables_wrapper .dataTables_filter input {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background-color: #f8f9fa;
+  color: #333;
+  font-size: 14px;
+  margin-left: 6px;
+  transition: all 0.2s ease-in-out;
+}
+.dataTables_wrapper .dataTables_filter input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 3px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+/* --- Pagination --- */
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  margin: 0 2px;
+  border: 1px solid #ddd !important;
+  background: #f8f9fa !important;
+  color: #333 !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: #0d6efd !important;
+  color: #fff !important;
+  border-color: #0d6efd !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: #0d6efd !important;
+  color: #fff!important;
+}
+/* --- Align top controls (entries + search) on one line --- */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.dataTables_wrapper .dataTables_length {
+  float: left;
+}
+
+.dataTables_wrapper .dataTables_filter {
+  float: right;
+}
+
+/* --- Dropdown (Show entries) --- */
+.dataTables_wrapper .dataTables_length select {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background-color: #f8f9fa;
+  color: #333;
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 3px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+/* --- Search input --- */
+.dataTables_wrapper .dataTables_filter input {
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  background-color: #f8f9fa;
+  color: #333;
+  font-size: 14px;
+  margin-left: 6px;
+  transition: all 0.2s ease-in-out;
+}
+.dataTables_wrapper .dataTables_filter input:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 3px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+/* --- Pagination --- */
+.dataTables_wrapper .dataTables_paginate {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  margin: 0 2px;
+  border: 1px solid #ddd !important;
+  background: #f8f9fa !important;
+  color: #333 !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+  background: #0d6efd !important;
+  color: #fff !important;
+  border-color: #0d6efd !important;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: #0d6efd !important;
+  color: #fff!important;
+}
+
+
+  
+
+
   </style>
 </head>
 <?php
@@ -340,18 +501,29 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
       <ul class="dropdown-menu bg-white border-0" aria-labelledby="ordersDropdown">
         <li><a class="dropdown-item white" href="today.php">Today Orders</a></li>
         <li><a class="dropdown-item white" href="all.php">All Orders</a></li>
+        <li><a class="dropdown-item" href="all2.php">Completed Orders</a></li>
      </ul>
     </li>
-      <a href="#" class="nav-link"><i class="bi bi-graph-up"></i><span class="label">Analysis</span></a>
-      <a href="#" class="nav-link"><i class="bi bi-clock-history"></i><span class="label">Working Hours</span></a>
+      <li class="nav-item dropdown mb-2">
+      <a class="nav-link dropdown-toggle text-white" href="#" id="ordersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+   📊 Items Analysis
+      </a>
+      <ul class="dropdown-menu bg-white border-0" aria-labelledby="ordersDropdown">
+        <li><a class="dropdown-item white" href="analysis.php">Total items Sold Today</a></li>
+        <li><a class="dropdown-item white" href="analysis2.php">Total items Sold For the week</a></li>
+        <li><a class="dropdown-item" href="analysis3.php">Total items Sold For the Month</a></li>
+         <li><a class="dropdown-item" href="analysis4.php">Total items Sold For the Year</a></li>
+     </ul>
+    </li>
+      <a href="working.php" class="nav-link"><i class="bi bi-clock-history"></i><span class="label">Working Hours</span></a>
       
       <a href="#" class="nav-link"><i class="bi bi-credit-card"></i><span class="label">Transactions</span></a>
-      <a href="#" class="nav-link"><i class="bi bi-chat-dots"></i><span class="label">Reviews</span></a>
+      <a href="review.php" class="nav-link"><i class="bi bi-chat-dots"></i><span class="label">Reviews</span></a>
       <a href="logout.php" class="nav-link"><i class="bi bi-box-arrow-right"></i><span class="label">Logout</span></a>
     </nav>
   </aside>
 
-  <!-- Main -->
+
   <main class="main-wrap" id="mainWrap">
     <div class="topbar">
       <button id="btnToggle" class="btn btn-sm btn-outline-secondary">
@@ -362,7 +534,7 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
 
       <div class="search-box">
         <i class="bi bi-search"></i>
-        <input type="text" class="form-control" placeholder="Search menu...">
+        <input type="text"  id="customSearch" class="form-control" placeholder="Search menu...">
       </div>
 
       <button class="btn btn-sm btn-outline-secondary" id="themeToggle">
@@ -380,13 +552,14 @@ echo  '<script>alert;window.location.href = "register.php";</script>';
       </div>
 
       <div class="table-responsive">
-        <table class="table menu-table">
+        <table id="orderTable" class="table menu-table">
           <thead>
             <tr>
               <th>Name</th>
               <th>Price (#)</th>
               <th>Category</th>
               <th>Image</th>
+                <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -428,9 +601,10 @@ include "connect_to_mysqli.php";
 					  $user= $row['age'];
 					  $code = $row['code'];
 					   $all = $row['price'];
-					      $cat = $row['cat'];
-                  $codds = $row['cod'];
-                    $all2 = $row['pack'];
+					  $cat = $row['cat'];
+              $codds = $row['cod'];
+              $all2 = $row['pack'];
+              $status = $row['stat'];
 					  $wee='lists/'.$row['filename'];
           
 					  
@@ -441,8 +615,7 @@ $dody=$id;
             
 					  
 
-              
-					 
+   
 			
 					echo"
 					
@@ -451,14 +624,47 @@ $dody=$id;
               <td><span id='packcountt_$code'>".$all."</span> </td>
               <td><span id='packcounttt_$code'>".$cat."</span> </td>
               <td><span id='packcountttt_$code'><img src=".$wee."></span></td>
-              <td>
+              <td><span id='pack_$code'>$status</span></td>
             
-                <button class='btn btn-sm btn-outline-secondary'  data-bs-toggle='modal' data-bs-target='#$code' ><i class='bi bi-pencil'></i></button>
 
+              
+              
+              <td>
+  ";
+ 
+  if($status=='Available'){
+     echo"
+ <form  class='sam_formm' method='post' style='display:inline;' > 
+    <input type='hidden' name='sod' value='$code' />      
+    <button 
+      type='submit' 
+      class='btn btn-success toggle-btn' 
+    
+    >
+      <i class='bi bi-check-circle me-1'></i>
+    </button>
+    </form>
 ";
+          }
+
+
+           elseif($status=='Unavailable'){
+     echo"
+ <form class='sam_formm' method='post' style='display:inline;' > 
+    <input type='hidden' name='sod' value='$code' />      
+   <button type='submit' class='btn btn-success toggle-btn'>
+   <i class='bi bi-x-lg' ></i>
+
+</button>
+    </form>
+";
+          }
+
 
 					 
 				echo"
+
+                <button class='btn btn-sm btn-outline-secondary'  data-bs-toggle='modal' data-bs-target='#$code' ><i class='bi bi-pencil'></i></button>
 
 
 
@@ -491,10 +697,6 @@ $dody=$id;
               <input type='number' name='amount' value='$all' class='form-control' >
             </div>
         
-            <div class='mb-3'>
-              <label class='form-label fw-semibold'>Pack fee</label>
-              <input type='text' name= 'pack' value='$all2' class='form-control' >
-            </div>
              
               <div class='mb-3'>
              
@@ -597,7 +799,7 @@ $dody=$id;
     </section>
 
     <div class="site-footer">
-      2025 © CTTaste. A product of <strong>CTHostel</strong>
+      2025 © Crunchies. A product of <strong>Crunchies</strong>
     </div>
   </main>
 
@@ -630,11 +832,7 @@ $dody=$id;
               <input type="number" name="amount" class="form-control" placeholder="Input Food Price">
             </div>
         
-            <div class="mb-3">
-              <label class="form-label fw-semibold">Pack</label>
-              <input type="text" name= "amon" class="form-control" placeholder="Input Pack Price">
-            </div>
-             
+          
               <div class="mb-3">
              
               <input type="hidden" name= "cod"  value='<?php echo $codd; ?>'class="form-control" >
@@ -717,10 +915,7 @@ include "connect_to_mysqli.php";
               <input type='number' name='amount' class='form-control' >
             </div>
         
-            <div class='mb-3'>
-              <label class='form-label fw-semibold'>Pack</label>
-              <input type='text' name= 'amon' class='form-control' >
-            </div>
+           
              
               <div class='mb-3'>
              
@@ -820,13 +1015,9 @@ include "connect_to_mysqli.php";
 
   <!-- JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-
-
-
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
 
 <script>
 $(function () {
@@ -923,21 +1114,41 @@ $(function () {
 
 
 
+<script>
+$(function () {
+  $(document).on('submit', '.sam_formm', function (e) {
+ 
 
 
+     var $form = $(this);
 
+   $.ajax({
+      url: 'menu_edit.php',
+      type: 'POST',
+      data: $form.serialize(),
+      dataType: 'json',
+      success: function (res) {
+        if (res.success) {
+         
+      console.log(res.new_status)    
+     $('#pack_' + res.code).text(res.new_status);
 
+ 
 
+ 
 
+        } else {
+           console.log( res.message);
 
-
-
-
-
-
-
-
-
+        }
+      },
+      error: function (xhr) {
+        console.log('AJAX error:', xhr.responseText);
+      }
+    });
+  });
+});
+</script>
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -1017,5 +1228,28 @@ $(function () {
     });
 });
 </script>
+
+
+<script>
+var table = $('#orderTable').DataTable();
+
+$('#customSearch').on('keyup', function () {
+  table.search(this.value).draw();
+});
+
+</script>
+
+
+<script>
+  const toggleBtn = document.getElementById('toggleBtn');
+
+  toggleBtn.addEventListener('click', () => {
+    toggleBtn.classList.toggle('on');
+    toggleBtn.classList.toggle('off');
+});
+</script>
+
+
+
 </body>
 </html>
